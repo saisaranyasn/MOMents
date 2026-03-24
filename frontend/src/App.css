@@ -1,42 +1,185 @@
+/* ============================================
+   MOMents — App-level Styles & Overrides
+   ============================================ */
+
+/* ── Root Layout ────────────────────────────── */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;
+  position: relative;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+main {
+  flex: 1;
+  position: relative;
+}
+
+/* ── Page Transition Wrapper ────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+.page-exit {
+  opacity: 1;
+  transform: none;
+}
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+/* ── MUI Global Overrides ───────────────────── */
+
+/* Cards — subtle purple-tinted shadow */
+.MuiCard-root {
+  transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.32s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+.MuiCard-root:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(139,95,191,0.2) !important;
+}
+
+/* Buttons — pill shape with glow on hover */
+.MuiButton-contained {
+  box-shadow: 0 4px 15px rgba(139,95,191,0.3) !important;
+}
+.MuiButton-contained:hover {
+  box-shadow: 0 8px 28px rgba(139,95,191,0.45) !important;
+  transform: translateY(-2px);
+}
+.MuiButton-root {
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Inputs — glowing border on focus */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  box-shadow: 0 0 0 3px rgba(139,95,191,0.18) !important;
+}
+
+/* Chip — pill style */
+.MuiChip-root {
+  border-radius: 20px !important;
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Avatar — ring effect */
+.MuiAvatar-root {
+  box-shadow: 0 0 0 3px rgba(255,128,171,0.4) !important;
+  transition: box-shadow 0.25s ease !important;
+}
+.MuiAvatar-root:hover {
+  box-shadow: 0 0 0 4px rgba(139,95,191,0.6) !important;
+}
+
+/* Paper — lift shadow */
+.MuiPaper-elevation1 {
+  box-shadow: 0 2px 12px rgba(139,95,191,0.1) !important;
+}
+.MuiPaper-elevation2 {
+  box-shadow: 0 4px 20px rgba(139,95,191,0.14) !important;
+}
+.MuiPaper-elevation3 {
+  box-shadow: 0 8px 32px rgba(139,95,191,0.18) !important;
+}
+
+/* Divider — subtle gradient */
+.MuiDivider-root {
+  background: linear-gradient(90deg, transparent, rgba(139,95,191,0.25), transparent) !important;
+  height: 1px !important;
+  border: none !important;
+}
+
+/* Tab indicator — animated */
+.MuiTabs-indicator {
+  height: 3px !important;
+  border-radius: 2px 2px 0 0 !important;
+  background: linear-gradient(90deg, #8B5FBF, #FF80AB) !important;
+}
+
+/* Badge pop */
+.MuiBadge-badge {
+  animation: heartbeat 2.5s ease infinite;
+}
+
+/* Tooltip */
+.MuiTooltip-tooltip {
+  background: rgba(46,27,78,0.92) !important;
+  backdrop-filter: blur(8px);
+  border-radius: 8px !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 0.75rem !important;
+}
+
+/* ── Logo Spin (legacy) ─────────────────────── */
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
+  .logo-spin {
+    animation: logo-spin 20s linear infinite;
   }
 }
 
-.card {
-  padding: 2em;
+/* ── Section Divider Wave ───────────────────── */
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+.wave-divider svg {
+  display: block;
+  width: 100%;
 }
 
-.read-the-docs {
-  color: #888;
+/* ── Scroll Progress Bar ────────────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8B5FBF, #FF80AB, #FF4D8D);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+  z-index: 9999;
+  transform-origin: left;
+}
+
+/* ── Floating Action Speed Dial ─────────────── */
+.MuiSpeedDial-root .MuiFab-root {
+  background: linear-gradient(135deg, #8B5FBF, #FF80AB) !important;
+  box-shadow: 0 6px 20px rgba(139,95,191,0.4) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+.MuiSpeedDial-root .MuiFab-root:hover {
+  transform: scale(1.1) rotate(8deg) !important;
+  box-shadow: 0 10px 30px rgba(139,95,191,0.55) !important;
+}
+
+/* ── Notification Snackbar ──────────────────── */
+.MuiSnackbarContent-root {
+  background: rgba(46,27,78,0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* ── Responsive Helpers ─────────────────────── */
+@media (max-width: 600px) {
+  .MuiButton-root {
+    font-size: 0.85rem !important;
+  }
 }

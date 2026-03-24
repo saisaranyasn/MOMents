@@ -85,7 +85,7 @@ const ForumComponent = () => {
     try {
       const response = await axios.post(`/api/posts/${postId}/like`);
       // Update the post in the local state
-      setPosts(posts.map(post => 
+      setPosts(posts.map(post =>
         post._id === postId ? response.data : post
       ));
     } catch (error) {
@@ -107,18 +107,18 @@ const ForumComponent = () => {
       {/* Updated Header Section matching blog style */}
       <Box sx={{ bgcolor: 'primary.main', color: 'white', py: 6 }}>
         <Container maxWidth="lg">
-          <Typography 
-            variant="h3" 
-            component="h1" 
-            gutterBottom 
+          <Typography
+            variant="h3"
+            component="h1"
+            gutterBottom
             fontWeight="bold"
             textAlign="center"
           >
             Her Post
           </Typography>
-          <Typography 
-            variant="h6" 
-            textAlign="center" 
+          <Typography
+            variant="h6"
+            textAlign="center"
             sx={{ opacity: 0.9, maxWidth: '600px', mx: 'auto', mb: 3 }}
           >
             Share your stories, ask questions, and connect with other mothers
@@ -128,9 +128,9 @@ const ForumComponent = () => {
               variant="contained"
               startIcon={<Add />}
               onClick={() => setOpenDialog(true)}
-              sx={{ 
+              sx={{
                 bgcolor: 'white',
-                color: 'primary.main',
+                color: 'text.light',
                 '&:hover': {
                   bgcolor: 'grey.100',
                 },
@@ -194,8 +194,8 @@ const ForumComponent = () => {
 
                     <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                       <IconButton onClick={() => handleLike(post._id)}>
-                        <ThumbUp 
-                          color={post.likes?.includes(user?.id) ? 'primary' : 'inherit'} 
+                        <ThumbUp
+                          color={post.likes?.includes(user?.id) ? 'primary' : 'inherit'}
                         />
                         <Typography sx={{ ml: 0.5 }}>
                           {post.likes?.length || 0}

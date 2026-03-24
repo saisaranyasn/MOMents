@@ -146,7 +146,7 @@ const Blog = () => {
 
       if (response.ok) {
         const updatedBlog = await response.json();
-        setBlogPosts(blogPosts.map(post => 
+        setBlogPosts(blogPosts.map(post =>
           post._id === blogId ? updatedBlog : post
         ));
       } else {
@@ -160,10 +160,10 @@ const Blog = () => {
   // Filter posts based on selections
   const filteredPosts = blogPosts.filter(post => {
     const matchesCategory = selectedCategory === 'all' || post.category === selectedCategory;
-    const matchesSearch = searchTerm === '' || 
+    const matchesSearch = searchTerm === '' ||
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.content.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     let matchesTab = true;
     if (activeTab === 1) matchesTab = post.featured;
     if (activeTab === 2) {
@@ -228,18 +228,18 @@ const Blog = () => {
       {/* Header Section */}
       <Box sx={{ bgcolor: 'primary.main', color: 'white', py: 6 }}>
         <Container maxWidth="lg">
-          <Typography 
-            variant="h3" 
-            component="h1" 
-            gutterBottom 
+          <Typography
+            variant="h3"
+            component="h1"
+            gutterBottom
             fontWeight="bold"
             textAlign="center"
           >
             Her Blog
           </Typography>
-          <Typography 
-            variant="h6" 
-            textAlign="center" 
+          <Typography
+            variant="h6"
+            textAlign="center"
             sx={{ opacity: 0.9, maxWidth: '600px', mx: 'auto' }}
           >
             Share your stories, read experiences from other mothers, and grow together
@@ -253,7 +253,11 @@ const Blog = () => {
           <Tabs
             value={activeTab}
             onChange={(e, newValue) => setActiveTab(newValue)}
-            textColor="primary"
+            textColor="inherit"
+            sx={{
+              '& .MuiTab-root': { color: 'white' },
+              '& .Mui-selected': { color: 'white' },
+            }}
             indicatorColor="primary"
           >
             {tabLabels.map((label, index) => (
@@ -329,10 +333,10 @@ const Blog = () => {
         <Grid container spacing={3}>
           {filteredPosts.map((post) => (
             <Grid item xs={12} key={post._id}>
-              <Card sx={{ 
+              <Card sx={{
                 mb: 3,
                 transition: 'transform 0.2s',
-                '&:hover': { 
+                '&:hover': {
                   transform: 'translateY(-4px)',
                   boxShadow: 4
                 }
@@ -366,16 +370,16 @@ const Blog = () => {
                       />
                     )}
                   </Box>
-                  
+
                   <Typography variant="h4" gutterBottom sx={{ lineHeight: 1.3, mb: 3 }}>
                     {post.title}
                   </Typography>
-                  
+
                   {/* Full Content Display */}
                   <Box sx={{ mb: 3 }}>
-                    <Typography 
-                      variant="body1" 
-                      sx={{ 
+                    <Typography
+                      variant="body1"
+                      sx={{
                         lineHeight: 1.8,
                         whiteSpace: 'pre-wrap',
                         fontSize: '1.1rem'
@@ -384,7 +388,7 @@ const Blog = () => {
                       {post.content}
                     </Typography>
                   </Box>
-                  
+
                   {/* Author and Date */}
                   <Box sx={{ mb: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <Box>
@@ -409,7 +413,7 @@ const Blog = () => {
                     </Box>
 
                     {/* Like Button Only */}
-                    <IconButton 
+                    <IconButton
                       onClick={() => handleLike(post._id)}
                       color={post.likes?.includes(user?._id) ? 'error' : 'default'}
                       disabled={!user}
@@ -426,11 +430,11 @@ const Blog = () => {
                   {post.tags && post.tags.length > 0 && (
                     <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                       {post.tags.map((tag, index) => (
-                        <Chip 
-                          key={index} 
-                          label={tag} 
-                          size="medium" 
-                          variant="outlined" 
+                        <Chip
+                          key={index}
+                          label={tag}
+                          size="medium"
+                          variant="outlined"
                         />
                       ))}
                     </Box>
@@ -448,8 +452,8 @@ const Blog = () => {
               {blogPosts.length === 0 ? 'No articles yet. Be the first to share your story!' : 'No articles found.'}
             </Typography>
             {blogPosts.length > 0 && (
-              <Button 
-                variant="outlined" 
+              <Button
+                variant="outlined"
                 onClick={() => {
                   setSelectedCategory('all');
                   setSearchTerm('');
@@ -460,8 +464,8 @@ const Blog = () => {
               </Button>
             )}
             {blogPosts.length === 0 && user && (
-              <Button 
-                variant="contained" 
+              <Button
+                variant="contained"
                 startIcon={<Add />}
                 onClick={() => setOpenDialog(true)}
                 sx={{ mt: 2 }}
@@ -490,7 +494,7 @@ const Blog = () => {
             error={!newBlog.title.trim()}
             helperText={!newBlog.title.trim() ? "Title is required" : ""}
           />
-          
+
           <FormControl fullWidth sx={{ mb: 2 }}>
             <InputLabel>Category *</InputLabel>
             <Select
@@ -546,8 +550,8 @@ const Blog = () => {
         </DialogContent>
         <DialogActions>
           <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
-          <Button 
-            onClick={handleCreateBlog} 
+          <Button
+            onClick={handleCreateBlog}
             variant="contained"
             disabled={!newBlog.title.trim() || !newBlog.content.trim()}
           >

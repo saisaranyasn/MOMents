@@ -29,7 +29,8 @@ import {
   Fab,
   Tabs,
   Tab,
-  Container
+  Container,
+  Tooltip
 } from '@mui/material';
 import {
   LocationOn,
@@ -121,9 +122,9 @@ const Groups = () => {
           'Authorization': `Bearer ${token}`
         }
       });
-      
-      setGroups(prevGroups => 
-        prevGroups.map(group => 
+
+      setGroups(prevGroups =>
+        prevGroups.map(group =>
           group._id === groupId ? response.data : group
         )
       );
@@ -141,18 +142,18 @@ const Groups = () => {
           'Authorization': `Bearer ${token}`
         }
       });
-      
-      setGroups(prevGroups => 
-        prevGroups.map(group => 
+
+      setGroups(prevGroups =>
+        prevGroups.map(group =>
           group._id === groupId ? response.data : group
         )
       );
-      
+
       if (selectedGroup && selectedGroup._id === groupId) {
         setChatDrawerOpen(false);
         setSelectedGroup(null);
       }
-      
+
       showSnackbar('Successfully left group!', 'success');
     } catch (error) {
       showSnackbar(error.response?.data?.message || 'Error leaving group', 'error');
@@ -167,7 +168,7 @@ const Groups = () => {
           'Authorization': `Bearer ${token}`
         }
       });
-      
+
       setGroups(prevGroups => [response.data, ...prevGroups]);
       setOpenDialog(false);
       setNewGroup({
@@ -201,7 +202,7 @@ const Groups = () => {
     try {
       setSendingMessage(true);
       const token = localStorage.getItem('token');
-      
+
       const response = await axios.post(`/api/groups/${selectedGroup._id}/messages`, {
         content: newMessage.trim()
       }, {
@@ -212,15 +213,15 @@ const Groups = () => {
 
       setMessages(prev => [...prev, response.data]);
       setNewMessage('');
-      
-      setGroups(prevGroups => 
-        prevGroups.map(group => 
-          group._id === selectedGroup._id 
+
+      setGroups(prevGroups =>
+        prevGroups.map(group =>
+          group._id === selectedGroup._id
             ? { ...group, lastActivity: new Date() }
             : group
         )
       );
-      
+
     } catch (error) {
       showSnackbar('Error sending message', 'error');
     } finally {
@@ -237,18 +238,18 @@ const Groups = () => {
 
   const isUserMember = (group) => {
     if (!user) return false;
-    
+
     if (!group.members || !Array.isArray(group.members)) {
       return false;
     }
 
     const userId = user.id || user._id;
-    
+
     if (!userId) return false;
 
     return group.members.some(member => {
       let memberId;
-      
+
       if (typeof member === 'string') {
         memberId = member;
       } else if (member && typeof member === 'object') {
@@ -256,16 +257,16 @@ const Groups = () => {
       } else {
         return false;
       }
-      
+
       return String(memberId) === String(userId);
     });
   };
 
   const isUserAdmin = (group) => {
     if (!user || !group.admin) return false;
-    
+
     const userId = user.id || user._id;
-    
+
     if (typeof group.admin === 'string') {
       return group.admin === userId;
     } else if (group.admin && typeof group.admin === 'object') {
@@ -313,15 +314,13 @@ const Groups = () => {
 
   const filteredGroups = groups.filter(group => {
     const matchesCategory = selectedCategory === 'all' || group.category === selectedCategory;
-    const matchesSearch = searchTerm === '' || 
+    const matchesSearch = searchTerm === '' ||
       group.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (group.description && group.description.toLowerCase().includes(searchTerm.toLowerCase()));
-    
+
     let matchesTab = true;
     if (activeTab === 1) {
       matchesTab = isUserMember(group);
-    } else if (activeTab === 2) {
-      matchesTab = group.members && group.members.length > 2;
     }
 
     return matchesCategory && matchesSearch && matchesTab;
@@ -343,7 +342,7 @@ const Groups = () => {
     { value: 'social', label: 'Social' },
   ];
 
-  const tabLabels = ['All Groups', 'My Groups', 'Popular'];
+  const tabLabels = ['All Groups', 'My Groups'];
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
@@ -365,7 +364,11 @@ const Groups = () => {
           <Tabs
             value={activeTab}
             onChange={(e, newValue) => setActiveTab(newValue)}
-            textColor="primary"
+            textColor="inherit"
+            sx={{
+              '& .MuiTab-root': { color: 'white' },
+              '& .Mui-selected': { color: 'white' },
+            }}
             indicatorColor="primary"
           >
             {tabLabels.map((label, index) => (
@@ -443,12 +446,12 @@ const Groups = () => {
               {filteredGroups.map((group) => {
                 const userIsMember = isUserMember(group);
                 const userIsAdmin = isUserAdmin(group);
-                
+
                 return (
                   <Grid item xs={12} sm={6} lg={4} key={group._id}>
-                    <Card sx={{ 
-                      height: '100%', 
-                      display: 'flex', 
+                    <Card sx={{
+                      height: '100%',
+                      display: 'flex',
                       flexDirection: 'column',
                       transition: 'all 0.3s ease',
                       border: userIsMember ? '2px solid #4CAF50' : 'none',
@@ -502,17 +505,17 @@ const Groups = () => {
                         <Typography variant="body2" color="text.secondary" paragraph sx={{ lineHeight: 1.6 }}>
                           {group.description}
                         </Typography>
-                        
+
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                           <LocationOn fontSize="small" color="action" />
                           <Typography variant="body2">{group.location}</Typography>
                         </Box>
-                        
+
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                           <AvatarGroup max={4} sx={{ justifyContent: 'flex-start' }}>
                             {group.members?.slice(0, 4).map((member, index) => (
-                              <Avatar 
-                                key={index} 
+                              <Avatar
+                                key={index}
                                 sx={{ width: 32, height: 32, bgcolor: 'primary.main' }}
                                 src={member.avatar}
                               >
@@ -520,7 +523,7 @@ const Groups = () => {
                               </Avatar>
                             ))}
                           </AvatarGroup>
-                          
+
                           <Typography variant="caption" color="text.secondary">
                             {formatDate(group.lastActivity || group.createdAt)}
                           </Typography>
@@ -529,7 +532,7 @@ const Groups = () => {
                       <CardActions sx={{ p: 2, pt: 0, gap: 1 }}>
                         {userIsMember ? (
                           <>
-                            <Button 
+                            <Button
                               variant="contained"
                               startIcon={<Chat />}
                               onClick={() => handleOpenChat(group)}
@@ -537,8 +540,8 @@ const Groups = () => {
                             >
                               Chat
                             </Button>
-                            <Button 
-                              variant="outlined" 
+                            <Button
+                              variant="outlined"
                               color="error"
                               onClick={() => handleLeaveGroup(group._id)}
                               sx={{ minWidth: 'auto', px: 2 }}
@@ -547,8 +550,8 @@ const Groups = () => {
                             </Button>
                           </>
                         ) : (
-                          <Button 
-                            variant="contained" 
+                          <Button
+                            variant="contained"
                             fullWidth
                             onClick={() => handleJoinGroup(group._id)}
                             startIcon={<Group />}
@@ -572,8 +575,8 @@ const Groups = () => {
                 <Typography variant="body1" color="text.secondary" sx={{ mb: 3 }}>
                   {activeTab === 1 ? "You haven't joined any groups yet." : "No groups match your search criteria."}
                 </Typography>
-                <Button 
-                  variant="outlined" 
+                <Button
+                  variant="outlined"
                   onClick={() => {
                     setSelectedCategory('all');
                     setSearchTerm('');
@@ -650,8 +653,8 @@ const Groups = () => {
           </DialogContent>
           <DialogActions>
             <Button onClick={() => setOpenDialog(false)}>Cancel</Button>
-            <Button 
-              onClick={handleCreateGroup} 
+            <Button
+              onClick={handleCreateGroup}
               variant="contained"
               disabled={!newGroup.name || !newGroup.description || !newGroup.location}
             >
@@ -690,12 +693,14 @@ const Groups = () => {
                       {selectedGroup.members?.length || 0} members
                     </Typography>
                   </Box>
-                  <IconButton
-                    color="inherit"
-                    onClick={() => handleLeaveGroup(selectedGroup._id)}
-                  >
-                    <ExitToApp />
-                  </IconButton>
+                  <Tooltip title="Leave group">
+                    <IconButton
+                      color="inherit"
+                      onClick={() => handleLeaveGroup(selectedGroup._id)}
+                    >
+                      <ExitToApp />
+                    </IconButton>
+                  </Tooltip>
                 </Toolbar>
               </AppBar>
 
@@ -735,11 +740,11 @@ const Groups = () => {
                         <Typography variant="body2" sx={{ wordBreak: 'break-word' }}>
                           {message.content}
                         </Typography>
-                        <Typography 
-                          variant="caption" 
-                          sx={{ 
-                            opacity: 0.7, 
-                            display: 'block', 
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            opacity: 0.7,
+                            display: 'block',
                             mt: 0.5,
                             textAlign: 'right'
                           }}
@@ -766,8 +771,8 @@ const Groups = () => {
                     disabled={sendingMessage}
                     size="small"
                   />
-                  <IconButton 
-                    color="primary" 
+                  <IconButton
+                    color="primary"
                     onClick={handleSendMessage}
                     disabled={!newMessage.trim() || sendingMessage}
                   >
