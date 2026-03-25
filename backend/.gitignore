@@ -1,0 +1,11 @@
+.env
+node_modules/
+dist/
+build/
+logs/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.suo
+*.ntvs*         

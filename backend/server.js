@@ -43,7 +43,7 @@ const connectDB = async () => {
     console.log('1. Make sure MongoDB service is running');
     console.log('2. Run: net start MongoDB (in Admin Command Prompt)');
     console.log('3. Or run manually: mongod --dbpath="C:\\data\\db"');
-    process.exit(1);
+    console.log('⚠️  Starting API without database connection. Some endpoints may fail until MongoDB is available.');
   }
 };
 
@@ -117,6 +117,7 @@ app.use('/api/blogs', blogRoutes);
 app.use('/api/groups', groupRoutes);
 app.use('/api/tracker', trackerRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/chat', require('./routes/chat'));
 
 // Basic route
 app.get('/', (req, res) => {

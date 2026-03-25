@@ -13,8 +13,8 @@ export const AuthProvider = ({ children }) => {
 
   // Set up axios base URL and interceptors
   useEffect(() => {
-    // Set base URL for all requests
-    axios.defaults.baseURL = 'http://localhost:5000';
+    // Use explicit API base URL if provided, otherwise rely on Vite proxy
+    axios.defaults.baseURL = import.meta.env.VITE_API_BASE_URL || '';
     
     const token = localStorage.getItem('token');
     if (token) {

@@ -8,6 +8,7 @@ import './App.css';
 // Import components
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
+import Chatbot from './components/common/Chatbot';
 import Home from './pages/Home';
 import Login from './components/auth/Login';
 import Register from './components/auth/Register';
@@ -496,6 +497,7 @@ function App() {
               </Routes>
             </main>
             <Footer />
+            <Chatbot />
           </div>
         </Router>
       </AuthProvider>
